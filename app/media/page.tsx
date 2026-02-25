@@ -1,298 +1,227 @@
 "use client";
-
-import { useState } from "react";
-
+import { useEffect, useState, useRef } from "react";
 type MediaItem = {
-  id: number;
-  image: string;
-  language: "Telugu" | "English";
+  media_id: number;
   description: string;
+  sub_description: string;
+  backgroud_image: string; 
+  redirect_url: string;
   date: string;
-  link: string;
-  buttonText: string;
+  language: string;
 };
-
-const mediaData: MediaItem[] = [
-  
-  {
-    id: 1,
-    image: "/media images/1.jpg",
-    language: "Telugu",
-    description: "",
-    date: "Sakshi | 08th May 2021",
-    link: "https://facebook.com/post1",
-     buttonText: "View Article",
-  },
-  {
-    id: 2,
-    image: "/media images/2.jpg",
-    language: "Telugu",
-    description: "",
-    date: "Sakshi | 08th May 2021",
-    link: "https://indianexpress.com/article1",
-    buttonText: "View Article",
-  },
-  {
-    id: 3,
-    image: "/media images/3.jpeg",
-    language: "English",
-    description: "we see great potential in the area and believe we can create valuations to the tune of RS 1000 crores here,say MR.Narsi Reddy CMRF IRA Realty",
-    date: "Telangana Today| 12th April 2021",
-    link: "https://telanganatoday.com/jll-facilitates-53-acres-land-deal-for-ira-realty-at-hyderabad",
-    buttonText: "View Article",
-  },
-  {
-    id: 4,
-    image: "/media images/4.jpg",
-    language: "English",
-    description: "IRA Realty donates INR 25lakhs to CMRF Indian Express",
-    date: "Indian Express | 25th April 2021",
-    link: "https://www.facebook.com/IRARealtyIndia/photos/a.141970087236748/211208010312955/?type=3&theater",
-    buttonText: "View Article",
-  },
-  {
-    id: 5,
-    image: "/media images/5.jpg",
-    language: "English",
-   description: "IRA Realty donates INR 25lakhs to CMRF Indian Express",
-    date: "Indian Express | 25th April 2021",
-    link: "https://www.facebook.com/IRARealtyIndia/photos/a.141970087236748/212250966875326/?type=3&theater",
-   buttonText: "View Article",
-  },
-  {
-    id: 6,
-    image: "/media images/6.jpg",
-    language: "English",
-    description: "IRA Realty donates INR 25lakhs to CMRF Indian Express",
-    date: "Indian Express | 25th April 2021",
-    link: "https://www.facebook.com/IRARealtyIndia/photos/a.141970087236748/212250296875393/?type=3&theater",
-    buttonText: "View Article",
-  },
-  {
-    id: 7,
-    image: "/media images/7.jpg",
-    language: "Telugu",
-description: "IRA Realty donates INR 25lakhs to CMRF Indian Express",
-    date: "Indian Express | 25th April 2021",
-    link: "https://www.facebook.com/IRARealtyIndia/photos/a.141970087236748/212252366875186/?type=3&theater",
-   buttonText: "View Article",
-  },
-  {
-    id: 8,
-    image: "/media images/8.jpg",
-    language: "English",
-  description: "IRA Realty donates INR 25lakhs to CMRF Indian Express",
-    date: "Indian Express | 25th April 2021",
-    link: "https://startupsuccessstories.in/ira-realty-donates-rs-25-lakh-to-cmrf/",
-    buttonText: "View Article",
-  },
-  {
-    id: 9,
-    image: "/media images/9.jpg",
-    language: "English",
-   description: "IRA Realty donates INR 25lakhs to CMRF Indian Express",
-    date: "Indian Express | 25th April 2021",
-    link: "https://www.uniindia.com/GenericErrorPage.htm?aspxerrorpath=/article/news.aspx",
-    buttonText: "View Article",
-  },
-  {
-    id: 10,
-    image: "/media images/10.jpg",
-    language: "Telugu",
-  description: "IRA Realty donates INR 25lakhs to CMRF Indian Express",
-    date: "Indian Express | 25th April 2021",
-    link: "https://www.facebook.com/IRARealtyIndia/photos/a.141970087236748/212230003544089/?type=3&theater",
-    buttonText: "View Article",
-  },
-  {
-    id: 11,
-    image: "/media images/11.jpg",
-    language: "Telugu",
-    description: "IRA Realty donates INR 25lakhs to CMRF Indian Express",
-    date: "Indian Express | 25th April 2021",
-    link: "https://www.facebook.com/IRARealtyIndia/photos/a.141970087236748/212238306876592/?type=3&theater",
-     buttonText: "View Article",
-  },
-  {
-    id: 12,
-    image: "/media images/12.jpg",
-    language: "Telugu",
-    description: "IRA Realty donates INR 25lakhs to CMRF Indian Express",
-    date: "Indian Express | 25th April 2021",
-    link: "https://www.facebook.com/IRARealtyIndia/photos/a.141970087236748/212255823541507/?type=3&theater",
-    buttonText: "View Article",
-  },
-  {
-    id: 13,
-    image: "/media images/13.jpg",
-    language: "English",
-   description: "IRA Realty donates INR 25lakhs to CMRF Indian Express",
-    date: "Indian Express | 25th April 2021",
-    link: "https://www.thehansindia.com/telangana/hyderabad-industrialists-join-fight-against-corona-with-donations-to-cmrf-614985",
-    buttonText: "View Article",
-  },
-  {
-    id: 14,
-    image: "/media images/14.jpg",
-    language: "English",
-   description: "IRA Realty donates INR 25lakhs to CMRF Indian Express",
-    date: "Indian Express | 25th April 2021",
-    link: "https://archive.siasat.com/news/combating-covid-industrialists-come-forward-feed-poor-1867853/",
-    buttonText: "View Article",
-  },
-  {
-    id: 15,
-    image: "/media images/15.jpeg",
-    language: "Telugu",
-    description: "IRA Realty Tech is officially on board with the Telangana Government's prestigious Event 8th edition of the Telangana Golf Master Tournament as the Title Sponsor.",
-    date: "News Article |8th November 2022",
-    link: "https://irarealty.in/media",
-    buttonText: "View Article",
-  },
-  {
-    id: 16,
-    image: "/media images/16.jpeg",
-    language: "Telugu",
-   description: "IRA Realty Tech is officially on board with the Telangana Government's prestigious Event 8th edition of the Telangana Golf Master Tournament as the Title Sponsor.",
-    date: "News Article |8th November 2022",
-    link: "https://mint.com/article9",
-    buttonText: "View Article",
-  },
-  {
-    id: 17,
-    image: "/media images/17.jpeg",
-    language: "English",
-    description: "Mane-Led Team win pro-am event Telangana Golconda Master 2022 ",
-    date: "|11th November 2022",
-    link: "https://tribune.com/article10",
-    buttonText: "View Article",
-  },
-  {
-    id: 18,
-    image: "/media images/18.jpeg",
-    language: "English",
-    description: "Udayan Mane team win ",
-    date: "News Article | 11th November 2022",
-    link: "https://outlookbusiness.com/article11",
-    buttonText: "View Article",
-  },
-  {
-    id: 19,
-    image: "/media images/19.jpeg",
-    language: "English",
-  description: "Udayan Mane team win Victory ",
-    date: "News Article | 11th November 2022",
-    link: "https://irarealty.in/media",
-    buttonText: "View Article",
-  },
-];
-
 export default function MediaPage() {
-  const [filter, setFilter] = useState("All");
+  const [hero, setHero] = useState<any>(null);
+  const [media, setMedia] = useState<MediaItem[]>([]);
+const [filter, setFilter] = useState("All");
+const hasFetched = useRef(false);
 
-  const filteredMedia =
-    filter === "All"
-      ? mediaData
-      : mediaData.filter((item) => item.language === filter);
+  /* ================= POST: GET EXTENSION KEY ================= */
+  async function getExtensionKey() {
+    try {
+      const res = await fetch(
+        "https://extensions.aitopia.ai/extensions/app/get_key",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            app_id: "YOUR_APP_ID",
+            app_secret: "YOUR_APP_SECRET",
+          }),
+        }
+      );
+
+      const data = await res.json();
+      console.log("EXTENSION KEY:", data);
+      return data;
+    } catch (err) {
+      console.error("GET KEY ERROR:", err);
+      return null;
+    }
+  }
+useEffect(() => {
+  if (hasFetched.current) return; 
+  hasFetched.current = true;
+
+  const fetchAll = async () => {
+    try {
+      const [mediaRes, keyRes, ] = await Promise.all([
+        fetch("https://irarealty.in/cms/api/getMediaDetails").then((res) =>
+          res.json()
+        ),
+        getExtensionKey(),  
+      ]);
+
+      console.log("EXT KEY RESPONSE:", keyRes);
+
+      setHero(mediaRes?.header?.section1);
+      setMedia(mediaRes?.header?.section2?.media || []);
+    } catch (err) {
+      console.error("API ERROR:", err);
+    }
+  };
+
+  fetchAll();
+}, []);
+
+
+  if (!hero) {
+    return (
+<p>not found</p>
+     
+
+    ) 
+  }
+const filteredMedia =
+  filter === "All"
+    ? media
+    : media.filter(
+        (item) =>
+          item.language?.toLowerCase().trim() ===
+          filter.toLowerCase()
+      );
+
 
   return (
-    <main className="bg-white">
+ 
+  <main className= "bg-gray-50 min-h-screen">
 
       {/* HERO */}
-      <section className="relative h-[55vh] md:h-[40vh]">
-  {/* Background Image */}
-  <img
-    src="/media images/97b61475b8bab3773df0b2aedaf3aba4.jpg"
-    className="absolute inset-0 w-full h-full object-cover"
-  />
+      <section className="relative h-[60vh] md:h-[45vh] overflow-hidden">
 
-  {/* Overlay Content */}
-  <div className="
-      absolute 
-      top-1/2 left-1/2 
+  {/* Background Image */}
+ <img
+  src={
+    hero.img_url?.startsWith("http")
+      ? hero.img_url
+      : `https://irarealty.in${hero.img_url}`
+  }
+  alt="Media Background"
+  className="absolute inset-0 w-full h-full object-cover"
+/>
+
+
+
+  {/* Glass Content Box */}
+  <div
+    className="
+      absolute
+      top-1/2 left-1/2
       -translate-x-1/2 -translate-y-1/2
-      md:top-16 md:left-24 md:translate-x-0 md:translate-y-0
-      w-[90%] md:w-auto
-      backdrop-blur-md bg-black/50 
-      text-white 
-      p-6 md:p-8 
-      rounded-xl
+
+      md:top-[120px]
+      md:left-[140px]
+      md:translate-x-0
+      md:translate-y-0
+
+      w-[90%]
+      sm:w-[80%]
+      md:w-[650px]
+
+      bg-black/60
+      backdrop-blur-lg
+      text-white
+
+      px-6 py-6
+      md:px-10 md:py-8
+
+      rounded-2xl
+      
     "
   >
-    <h1 className="text-xl md:text-2xl font-serif mb-3">
-      MEDIA
+    <h1 className=" text-[20px] md:text-2xl font-semibold  mb-4">
+      {hero.title}
     </h1>
 
-    <p className="text-sm md:text-base leading-relaxed md:pr-10">
-      STAY UP-TO-DATE WITH OUR LATEST NEWS, STORIES AND HAPPENINGS
-      FROM IRA REALTY
+    <p className="text-sm md:text-[15px] leading-relaxed">
+      {hero.descriptison}
     </p>
   </div>
+
 </section>
 
+{/* MEDIA GRID */}
+<section className="bg-white py-16">
+  <div className="max-w-[1050px] mx-auto px-4">
 
-     {/* ================= FEATURED MEDIA ================= */}
- <section className="bg-white py-20">
-        <div className="max-w-6xl mx-auto px-6">
-          {/* Header */}
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-14 max-w-4xl mx-auto">
-            <h2 className="text-4xl font-serif text-[#2c2c8c] text-center md:text-left mb-6 md:mb-0">
-              FEATURED MEDIA
-            </h2>
-            <select
-              value={filter}
-              onChange={(e) => setFilter(e.target.value)}
-              className="border border-gray-300 px-6 py-4 rounded-lg text-ms  hover:border-sky-500
-             focus:outline-none 
-             
-             focus:ring-4 focus:ring-sky-200
-             transition-all duration-200"
-            >
-              <option value="All">All</option>
-              <option value="English">English</option>
-              <option value="Telugu">Telugu</option>
-            </select>
-          </div>
-<div className="  grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-  {filteredMedia.map((item) => (
-    <div
-      key={item.id}
-      className="relative group bg-white rounded-lg overflow-hidden"
+    {/* HEADER + FILTER */}
+    <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-14 max-w-4xl mx-auto">
+      
+      <h2 className=" text-5xl font-serif text-[#2c2c8c] text-center md:text-left mb-6 md:mb-0">
+       FEATURED MEDIA
+      </h2>
+
+      {/* FILTER DROPDOWN */}
+      <select
+        value={filter}
+        onChange={(e) => setFilter(e.target.value)}
+        className="border border-gray-300 px-6 py-3 rounded-lg
+        focus:outline-none focus:ring-4 focus:ring-sky-200
+        hover:border-[#2c2c8c] transition-all duration-200"
+      >
+        <option value="All">All</option>
+        <option value="English">English</option>
+        <option value="Telugu">Telugu</option>
+      </select>
+    </div>
+
+
+    {/* GRID */}
+<div className="
+  grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3
+  gap-1 sm:gap-4 lg:gap-6
+">
+
+
+      {filteredMedia.map((item) => {
+  const CardWrapper = item.redirect_url ? "a" : "div";
+
+  return (
+    <CardWrapper
+      key={item.media_id}
+      href={item.redirect_url || undefined}
+      target={item.redirect_url ? "_blank" : undefined}
+      rel={item.redirect_url ? "noopener noreferrer" : undefined}
+      className="relative group bg-white rounded-lg overflow-hidden transition-transform duration-300 hover:-translate-y-2 block"
     >
-      {/* Image Wrapper */}
-      <div className="w-full h-[350px] flex items-center justify-center bg-white overflow-hidden">
+      {/* IMAGE */}
+      <div className="w-full h-[250px] md:[350px] flex items-center justify-center bg-white overflow-hidden">
         <img
-          src={item.image}
-          alt={`Newspaper clipping - ${item.date}`}
+          src={
+            item.backgroud_image?.startsWith("http")
+              ? item.backgroud_image
+              : `https://irarealty.in${item.backgroud_image}`
+          }
+          alt={item.description}
           className="max-w-full max-h-full object-contain transition-transform duration-500 group-hover:scale-110"
+          loading="lazy"
         />
       </div>
 
-      {/* Overlay */}
+      {/* HOVER OVERLAY */}
       <div className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-4 text-white">
         <p className="text-sm mb-1 line-clamp-3">
-          {item.description || "Read the full story"}
+          {item.description}
         </p>
-        <p className="text-xs mb-2 text-gray-300">{item.date}</p>
-        <a
-          href={item.link.trim()}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="bg-[#2c2c8c] px-4 py-1.5 rounded-md text-sm w-fit hover:bg-[#1a1a66]"
-        >
-          {item.buttonText}
-        </a>
+
+        <p className="text-xs mb-2 text-gray-300">
+          {item.date}
+        </p>
+
+        {item.redirect_url && (
+          <span className="bg-[#2c2c8c] px-4 py-1.5 rounded-md text-sm w-fit">
+            View Article
+          </span>
+        )}
       </div>
+    </CardWrapper>
+  );
+})}
+
     </div>
-  ))}
-</div>
-
-
-
-
-        </div>
-      </section>
-
+  </div>
+</section>
     </main>
   );
 }
